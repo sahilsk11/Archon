@@ -17,6 +17,7 @@ concurrency:
 
 jobs:
   build:
+    timeout-minutes: 15
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -37,6 +38,7 @@ jobs:
 
   deploy:
     needs: build
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     environment:
       name: github-pages

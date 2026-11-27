@@ -36,6 +36,7 @@ jobs:
             target: bun-darwin-arm64
             binary: archon-darwin-arm64
 
+    timeout-minutes: 20
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -216,6 +217,7 @@ jobs:
 
   release:
     needs: build
+    timeout-minutes: 25
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -331,6 +333,7 @@ jobs:
 
   update-homebrew:
     needs: release
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     permissions:
       contents: write

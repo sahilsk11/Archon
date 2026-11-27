@@ -9,6 +9,7 @@ on:
 jobs:
   auto-review:
     name: Run marketplace auto-review
+    timeout-minutes: 20
     runs-on: ubuntu-latest
     permissions:
       contents: write
